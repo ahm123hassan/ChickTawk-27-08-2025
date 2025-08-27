@@ -1,0 +1,163 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Sensor Hubs</h1>
+        <!-- <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#SensorHubModal"
+            (click)="MapModel(false)">Add Sensor Hub</button> -->
+        <!-- routerLink="/manage-sensor-hub" -->
+    </div>
+
+    <div class="d-flex align-items-center mb-4">
+        <label class="me-2 mb-0"><strong>Filters :</strong></label>
+        <div style="width: 250px;" class="me-2">
+            <select class="form-select" [(ngModel)]="paginationFilters.farmId" (change)="OnFilterChange('Farm')">
+                <option [value]="0">All Farms</option>
+                <option [value]="item.id" *ngFor="let item of farmDDL">{{ item.title }}</option>
+            </select>
+        </div>
+        <div style="width: 250px;">
+            <select class="form-select" [(ngModel)]="paginationFilters.houseId" (change)="OnFilterChange('House')">
+                <option [value]="0">All House</option>
+                <option [value]="item.id" *ngFor="let item of houseDDL">{{ item.title }}</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-no-wrap">
+            <thead class="table-dark">
+                <tr>
+                    <!-- <th>Name</th> -->
+                    <th></th>
+                    <th>Manufacturer</th>
+                    <th>Model</th>
+                    <th>Farm</th>
+                    <th>House</th>
+                    <th>Description</th>
+                    <th class="text-center">Channel</th>
+                    <th class="text-center">Zone</th>
+                    <th class="text-center">Sensor Count</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container
+                    *ngFor="let device of hubs | paginate: { totalItems: totalRecords, currentPage: pageNumber, itemsPerPage: pageSize }; let i = index ">
+                    <!-- Channel row -->
+                    <tr>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-link p-0"
+                                (click)="expandedChannels[i] = !expandedChannels[i]">
+                                <i class="bi" [ngClass]="expandedChannels[i] ? 'bi-dash-square' : 'bi-plus-square'"></i>
+                            </button>
+                        </td>
+                        <!-- <td class="text-center">{{ device.sensorHub.channelTitle }}</td>
+                            <td class="text-center">{{ device.sensorHub.description }}</td>
+                            <td class="text-center">{{ device.sensorHub.manufacturerName }}</td>
+                            <td class="text-center">{{ device.sensorHub.modelName }}</td> -->
+                        <td>{{ device.sensorHub.manufacturerName }}</td>
+                        <td>{{ device.sensorHub.modelName }}</td>
+                        <td>{{ device.sensorHub.farmName }}</td>
+                        <td>{{ device.sensorHub.houseName }}</td>
+                        <td>{{ device.sensorHub.description || 'N/A' }}</td>
+                        <td class="text-center">{{ device.sensorHub.channel }}</td>
+                        <td class="text-center">{{ device.sensorHub.channelTitle }}</td>
+                        <td class="text-center">{{ device.sensors.length }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning me-1" data-bs-toggle="modal"
+                                data-bs-target="#SensorHubModal"
+                                (click)="MapModel(true, device.sensorHub, device.sensors)">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    <!-- Sensor mappings header under this channel -->
+                    <tr *ngIf="expandedChannels[i]">
+                        <td colspan="10" class="table-light">
+                            <!-- <div class="fw-bold mb-1">Mapped Sensors for Channel {{ device.channel }}</div> -->
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-sm mb-0 ">
+                                    <thead class="table-secondary">
+                                        <tr>
+                                            <th>Sensor Type</th>
+                                            <th>Description</th>
+                                            <th class="text-center">Min</th>
+                                            <th class="text-center">Max</th>
+                                            <th class="text-center">Offset</th>
+                                            <th>Calculation</th>
+                                            <th class="text-center">Tolerance %</th>
+                                            <!-- <th class="text-center">Const</th> -->
+                                            <th class="text-center">Alert Duration</th>
+                                            <th class="text-center">Alert</th>
+                                            <th class="text-center">Band</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of device.sensors">
+                                            <td>{{ item.sensorTypeName }}</td>
+                                            <td>{{ item.description }}</td>
+                                            <td class="text-center">{{ item.min }}</td>
+                                            <td class="text-center">{{ item.max }}</td>
+                                            <td class="text-center">{{ item.offsetValue }}</td>
+                                            <td>{{ item.calculation || 'N/A' }}</td>
+                                            <td class="text-center">{{ item.tolerance }}%</td>
+                                            <!-- <td class="text-center">{{ item.constantValue }}</td> -->
+                                            <td class="text-center">{{ item.alertDuration }} min</td>
+                                            <td class="text-center">
+                                                <span class="badge"
+                                                    [ngClass]="item.alertEnabled ? 'bg-success' : 'bg-secondary'">
+                                                    {{ item.alertEnabled ? 'Enabled' : 'Disabled' }}
+                                                </span>
+                                            </td>
+                                            <td class="text-center">{{ item.apiSymbol }}</td>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-warning me-1 " data-bs-toggle="modal"
+                                                    data-bs-target="#mappingModal"
+                                                    (click)="MapModelSensorMapping(true, item)"><i
+                                                        class="bi bi-pencil"></i></button>
+                                                <!-- <button class="btn btn-sm btn-danger"
+                                                        (click)="DeleteSensor(item.id)">Delete</button> -->
+                                            </td>
+                                        </tr>
+                                        <tr *ngIf="device.sensors.length == 0">
+                                            <td colspan="11" class="text-center">No sensor mapped to this hub
+                                                yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
+
+                <tr *ngIf="hubs.length == 0">
+                    <td colspan="10" class="text-center">No sensor hub mapped to this controller yet.</td>
+                </tr>
+            </tbody>
+        </table>
+        <!-- Pagination Controls -->
+        <div class="d-flex justify-content-end mt-3">
+            <pagination-controls [responsive]="true" (pageChange)="OnPageChange($event)">
+            </pagination-controls>
+        </div>
+    </div>
+</div>
+
+
+<!-- Sensor Hub Modal -->
+<div class="modal fade" id="SensorHubModal" tabindex="-1" #SensorHubModal>
+    <app-manage-sensor-hub-modal #manageSensorHubModal [isEditMode]="isEditMode"
+        [manageSensorHubDto]="manageSensorHubDto" [sensors]="selectedHubSensorlist"
+        (responseEmitter)="ManageSensorHubResponseGetter($event)">
+    </app-manage-sensor-hub-modal>
+</div>
+
+<!-- Sensor Modal -->
+<div class="modal fade" id="mappingModal" tabindex="-1" aria-labelledby="mappingModalLabel" aria-hidden="true"
+    #mappingModal>
+    <app-manage-sensor-modal #manageSensorModal [isEditMode]="isEditMode" [manageSensorDto]="manageSensorDto"
+        (responseEmitter)="ManageSensorResponseGetter($event)">
+    </app-manage-sensor-modal>
+</div>

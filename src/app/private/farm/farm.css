@@ -1,0 +1,67 @@
+.table-no-wrap td, th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;     /* optional, adjust as needed */
+}
+
+/* Common sticky column style */
+.table thead th.sticky-col,
+.table tbody td.sticky-col {
+  position: sticky;
+  background-clip: padding-box;
+  z-index: 2;
+}
+.table thead th.sticky-col {
+  background: #212529; /* Match Bootstrap .table-dark */
+  color: white;
+}
+.table tbody td.sticky-col {
+  background: white;
+}
+
+/* Left-fixed: Name column */
+.table th.col-name,
+.table td.col-name {
+  left: 0;
+  min-width: 250px;
+  z-index: 3; /* Higher to overlay */
+}
+
+/* Right-fixed: Status column */
+.table th.col-status,
+.table td.col-status {
+  right: 130px; /* width of Actions column */
+  min-width: 100px;
+  z-index: 3;
+}
+
+/* Right-fixed: Actions column */
+.table th.col-actions,
+.table td.col-actions {
+  right: 0;
+  min-width: 130px;
+  z-index: 3;
+}
+
+/* Scroll container */
+.table-responsive {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+}
+
+th {
+  position: relative;
+  min-width: 200px;
+}
+
+.sort-hint {
+  position: absolute;
+  right: 6px;         /* Distance from right edge */
+  top: 50%;
+  transform: translateY(-50%); /* Vertical center */
+  font-size: 0.75rem;
+  opacity: 0.6;
+  pointer-events: none; /* Click passes through to header */
+}

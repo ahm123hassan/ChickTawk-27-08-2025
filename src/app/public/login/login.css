@@ -1,0 +1,24 @@
+.login-wrapper {
+  min-height: calc(100vh - 170px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-card {
+  max-width: 400px;
+  width: 100%;
+}
+
+.logo {
+  width: 200px;
+}
+
+.login-btn {
+  background-color: #330065;
+  color: #EFA500;
+  font-weight: bold;
+  font-size: large;
+  border-radius: 0;
+}

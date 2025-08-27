@@ -1,0 +1,119 @@
+<div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mappingModalLabel">{{ isEditMode ? 'Edit Sensor' : 'Add Sensor' }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form #mappingForm="ngForm" class="row g-3">
+                    <div class="col-md-6" *ngIf="!isEditMode">
+                        <label class="form-label">Sensor Template</label>
+                        <select class="form-select" id="sensorTemplate" name="sensorTemplate"
+                            [(ngModel)]="selectedTemplateId" (change)="MapSensorTemplateData()">
+                            <option [value]="0">Select Sensor Template</option>
+                            <option [value]="template.id" *ngFor="let template of sensorTemplates">{{ template.name }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" *ngIf="!isEditMode">
+
+                        </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Sensor Type</label>
+                        <select class="form-select" [(ngModel)]="manageSensorDto.sensorTypeId" id="sensorTypeId"
+                            name="sensorTypeId" disabled>
+                            <option [value]="0">Select Sensor Type</option>
+                            <option [value]="item.id" *ngFor="let item of sensorTypeDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Description</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorDto.description"
+                            id="description" name="description" disabled>
+                    </div>
+                    <!-- <div class="col-md-6">
+                        <label class="form-label">Channel</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorDto.channel"
+                            id="channel" name="channel">
+                    </div> -->
+                    <div class="col-md-3">
+                        <label class="form-label">Min</label>
+                        <input type="number" class="form-control" step="0.01" [(ngModel)]="manageSensorDto.min" id="min"
+                            name="min" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Max</label>
+                        <input type="number" class="form-control" [min]="manageSensorDto.min + 1"
+                            [(ngModel)]="manageSensorDto.max" id="max" name="max" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Offset Value</label>
+                        <input type="number" class="form-control" [(ngModel)]="manageSensorDto.offsetValue"
+                            id="offset" name="offset">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Tolerance %</label>
+                        <input type="number" class="form-control" min="0" max="100"
+                            [(ngModel)]="manageSensorDto.tolerance" id="tolerance" name="tolerance" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Calculation</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorDto.calculation"
+                            id="calculation" name="calculation" disabled>
+                    </div>
+                    <!-- <div class="col-md-4">
+                        <label class="form-label">Constant Value</label>
+                        <input type="number" class="form-control" [(ngModel)]="manageSensorDto.constantValue"
+                            id="constantValue" name="constantValue">
+                    </div> -->
+                    <div class="col-md-3">
+                        <label class="form-label">Alert Duration (min)</label>
+                        <input type="number" class="form-control" min="1" [(ngModel)]="manageSensorDto.alertDuration"
+                            id="alertDuration" name="alertDuration" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Alert</label>
+                        <select class="form-select" [(ngModel)]="manageSensorDto.alertEnabled" id="alertEnabled"
+                            name="alertEnabled" disabled>
+                            <option [ngValue]="true">Enabled</option>
+                            <option [ngValue]="false">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Band</label> <!--It's Api Symbol-->
+                        <input type="text" class="form-control" id="apiSymbol" name="apiSymbol"
+                            [(ngModel)]="manageSensorDto.apiSymbol">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Farm</label>
+                        <select class="form-select" [(ngModel)]="manageSensorDto.farmId" id="sensorFarm"
+                            name="sensorFarm" (change)="GetSensorHouseDDL()">
+                            <option value="0">Select Farm</option>
+                            <option [value]="item.id" *ngFor="let item of sensorFarmDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">House</label>
+                        <select class="form-select" [(ngModel)]="manageSensorDto.houseId" id="sensorHouse"
+                            name="sensorHouse" (change)="GetSensorHubDDL()">
+                            <option value="0">Select House</option>
+                            <option [value]="item.id" *ngFor="let item of sensorHouseDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Sensor Hub</label>
+                        <select class="form-select" [(ngModel)]="manageSensorDto.sensorHubId" id="sensorHub"
+                            name="sensorHub" (change)="CreateDescription()">
+                            <option value="0">Select Sensor Hub</option>
+                            <option [value]="item.id" *ngFor="let item of sensorHubDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" (click)="ManageSensor()">Save</button>
+            </div>
+        </div>
+    </div>

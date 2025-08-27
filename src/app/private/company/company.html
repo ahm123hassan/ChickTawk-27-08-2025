@@ -1,0 +1,109 @@
+<div class="container mt-4">
+  <h1>Company Information</h1>
+
+  <form class="row g-3 mb-5" #companyForm="ngForm">
+    <!-- Company Details -->
+
+    <div class="col-8">
+      <div class="d-flex flex-column justify-content-center" style="height: 100%;">
+        <label for="companyName" class="form-label">Company Name</label>
+        <input type="text" class="form-control" id="companyName" name="companyName"
+          [(ngModel)]="manageCompanyDto.name" />
+      </div>
+    </div>
+
+    <div class="col-4 text-center">
+      <input type="file" accept="image/*" id="logoInput" (change)="OnLogoSelected($event)" hidden>
+      <div class="avatar-upload d-inline-block" (click)="TriggerLogoUpload()">
+        <img [src]="logoPreview" onerror="this.src='images/default-image.png';" alt="Company Logo" class="avatar-img">
+        <div class="avatar-overlay">Click to upload</div>
+      </div>
+      <label for="logoInput" class="form-label d-block">Company Logo</label>
+
+      <!-- <div class="mt-2">Company Logo</div> -->
+    </div>
+
+
+
+    <div class="col-12">
+      <label for="addressLine1" class="form-label">Address Line 1</label>
+      <input type="text" class="form-control" id="addressLine1" name="addressLine1"
+        [(ngModel)]="manageCompanyDto.address1" />
+    </div>
+
+    <div class="col-12">
+      <label for="addressLine2" class="form-label">Address Line 2 (Optional)</label>
+      <input type="text" class="form-control" id="addressLine2" name="addressLine2"
+        [(ngModel)]="manageCompanyDto.address2" />
+    </div>
+
+
+    <div class="col-md-6">
+      <label for="city" class="form-label">City</label>
+      <input type="text" class="form-control" id="city" name="city" [(ngModel)]="manageCompanyDto.city" />
+    </div>
+
+
+    <div class="col-md-6">
+      <label for="zip" class="form-label">Zip</label>
+      <input type="text" class="form-control" id="zip" name="zip" [(ngModel)]="manageCompanyDto.zip" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="country" class="form-label">Country</label>
+      <select class="form-select" id="country" name="country" [(ngModel)]="manageCompanyDto.countryId"
+        (change)="GetStateDDL(true)">
+        <option [value]="0">Select Country</option>
+        <option [value]="item.id" *ngFor="let item of countryDDL">{{ item.title }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="state" class="form-label">State</label>
+      <select class="form-select" id="state" name="state" [(ngModel)]="manageCompanyDto.stateId">
+        <option [value]="0">Select State</option>
+        <option [value]="item.id" *ngFor="let item of stateDDL">{{ item.title }}</option>
+      </select>
+    </div>
+
+
+
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" [(ngModel)]="manageCompanyDto.email" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="phone" class="form-label">Phone</label>
+      <input type="tel" class="form-control" id="phone" name="phone" [(ngModel)]="manageCompanyDto.phone" />
+    </div>
+
+
+    <!-- Contact Person Details -->
+    <div class="col-12 mt-4">
+      <h3>Contact Person Information</h3>
+    </div>
+
+    <div class="col-md-12">
+      <label for="contactPerson" class="form-label">Contact Person</label>
+      <input type="text" class="form-control" id="contactPerson" name="contactPerson"
+        [(ngModel)]="manageCompanyDto.contactPerson" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="contactEmail" class="form-label">Contact Email</label>
+      <input type="email" class="form-control" id="contactEmail" name="contactEmail"
+        [(ngModel)]="manageCompanyDto.contactEmail" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="contactPhone" class="form-label">Contact Phone</label>
+      <input type="tel" class="form-control" id="contactPhone" name="contactPhone"
+        [(ngModel)]="manageCompanyDto.contactPhone" />
+    </div>
+
+    <div class="col-12 mt-4">
+      <button type="submit" class="btn btn-primary" (click)="ManageCompany()">Save</button>
+    </div>
+  </form>
+</div>

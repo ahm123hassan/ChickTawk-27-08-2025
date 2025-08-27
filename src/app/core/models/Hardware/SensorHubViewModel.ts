@@ -1,0 +1,24 @@
+export class SensorHubViewModel {
+    id: number = 0;
+    identifier: string = '';
+    title: string = '';
+    description: string = '';
+    channel: string = '';
+    channelTitle: string = '';
+    manufacturerId: number = 0;
+    manufacturerName: string = '';
+    modelId: number = 0;
+    modelName: string = '';
+    farmId: number = 0;
+    farmName: string = '';
+    houseId: number = 0;
+    houseName: string = '';
+    deviceId: number = 0;
+    supplyVoltage: string = '';
+    supportedProtocol: string = '';
+    ipRating: string = '';
+    operatingTemprature: string = '';
+    operatingHumidity: string = '';
+    ambientPressure: string = '';
+    sensorCount: number = 0;
+}

@@ -1,0 +1,154 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Sensor Readings Dashboard</h1>
+        <button class="btn btn-primary" (click)="RefreshReadings()">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+        </button>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="card mb-4">
+        <div class="card-body" style="padding-top:5px;padding-bottom:5px;">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label for="farmFilter" class="form-label">Farm</label>
+                    <select class="form-select" id="farmFilter" [(ngModel)]="dashboardFilterDto.farmId"
+                        (change)="OnFilterChange('Farm')">
+                        <option [value]="0">All Farms</option>
+                        <option [value]="item.id" *ngFor="let item of farmDDL">{{ item.title }}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="houseFilter" class="form-label">House</label>
+                    <select class="form-select" id="houseFilter" [(ngModel)]="dashboardFilterDto.houseId"
+                        (change)="OnFilterChange('House')">
+                        <option [value]="0">All Houses</option>
+                        <option [value]="item.id" *ngFor="let item of houseDDL">{{ item.title }}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="controllerFilter" class="form-label">Zone</label>
+                    <select class="form-select" id="controllerFilter" [(ngModel)]="dashboardFilterDto.channel"
+                        (change)="OnFilterChange('Zone')">
+                        <option [value]="''">All Zones</option>
+                        <option [value]="item.id" *ngFor="let item of houseSectionDDL">{{ item.title }}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="sensorTypeFilter" class="form-label">Sensor Type</label>
+                    <select class="form-select" id="sensorTypeFilter" [(ngModel)]="dashboardFilterDto.sensorId"
+                        (change)="OnFilterChange('Sensor')">
+                        <option [value]="0">All Sensors</option>
+                        <option [value]="item.id" *ngFor="let item of sensorTypeDDL">{{ item.title }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row g-3 mt-2">
+                <div class="col-md-12">
+                    <div class="d-flex align-items-center" style="gap: 15px; margin: 5px 0;">
+                        <div class="d-flex align-items-center">
+                            <div
+                                style="width: 40px; height: 20px; background-color: #dc3545; border-radius: 3px; margin-right: 5px;">
+                            </div>
+                            <span>High</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div
+                                style="width: 40px; height: 20px; background-color: #198754; border-radius: 3px; margin-right: 5px;">
+                            </div>
+                            <span>Normal</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div
+                                style="width: 40px; height: 20px; background-color: #0dcaf0; border-radius: 3px; margin-right: 5px;">
+                            </div>
+                            <span>Low</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Monitoring Metrics -->
+    <!-- <div class="row mb-4" id="monitoringMetrics" style="display:none;">
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-egg-fill"></i> Feed Consumption</h5>
+                    <h2 class="display-6" id="feedConsumption">-</h2>
+                    <p class="mb-0">Daily Average</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-droplet-fill"></i> Water Consumption</h5>
+                    <h2 class="display-6" id="waterConsumption">-</h2>
+                    <p class="mb-0">Daily Average</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-activity"></i> Morbidity Rate</h5>
+                    <h2 class="display-6" id="morbidityRate">-</h2>
+                    <p class="mb-0">Weekly Average</p>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="row mb-3">
+        <div class="col-md-4 mb-2" *ngFor="let item of dashboardData"
+            (click)="OpenDashboardDetail(item.sensorTypeId, item.lastRecordTimestamp, item.channel)">
+            <div class="card sensor-tile h-100" [class]="item.htmlClass" style="cursor: pointer;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="card-title">{{ ( dashboardFilterDto.houseId != 0 && (dashboardFilterDto.sensorId != 0 || dashboardFilterDto.channel != '')) ? '' : 'Average'  }} {{ item.label }}</h5>
+                            <!-- <h6 class="card-subtitle mb-2">All Controller(s)</h6> -->
+                        </div>
+                        <i class="bi fs-4" [class]="item.icon"></i>
+                    </div>
+                    <div class="text-center my-3">
+                        <span class="reading-value">{{ item.avgValue }}</span>
+                        <span class="reading-unit"> {{ item.unit }}</span>
+                    </div>
+                    <p class="card-text">
+                        <small class="d-flex justify-content-between">
+                            <span> <!--class="timestamp" --> <!--*ngIf="dashboardFilterDto.channel != '' || (dashboardFilterDto.channel == '' && dashboardFilterDto.houseId != 0 && dashboardFilterDto.sensorId != 0)"-->
+                                <i class="bi bi-clock"></i> {{ item.lastRecordTimestamp | date: 'hh:mm a \'on\'
+                                MM/dd/yyyy' }}
+                            </span>
+                            <span *ngIf="dashboardFilterDto.channel == '' && (dashboardFilterDto.houseId == 0 || dashboardFilterDto.sensorId == 0)"><i class="bi bi-calculator"></i> Average from
+                                {{ item.recordCount }} sensor(s)</span>
+                            
+                        </small>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Sensor Readings Tiles -->
+    <div id="sensorReadings" class="row g-4">
+        <!-- Sensor reading tiles will be displayed here -->
+        <!-- <div class="col-12 text-center" *ngIf="isLoading">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p>Loading sensor readings...</p>
+        </div> -->
+
+        <div class="col-12" *ngIf="dashboardData.length == 0">
+            <div class="alert alert-info">
+                No sensor readings found matching your filter criteria.
+            </div>
+        </div>
+    </div>
+</div>

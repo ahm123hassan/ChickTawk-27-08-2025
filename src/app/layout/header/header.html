@@ -1,0 +1,88 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow nav-background">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- Logo (left on all devices) -->
+    <a class="navbar-brand order-1" routerLink="/home">
+      <img src="images/text-logo-with-background.png" class="nav-bar-logo" alt="nav bar logo" />
+    </a>
+
+    <!-- Toggle button (right on mobile) -->
+    <button class="navbar-toggler order-2 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+      aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation" style="border-color: #EFA500;">
+      <span class="navbar-toggler-icon"
+        style="filter: invert(55%) sepia(100%) saturate(400%) hue-rotate(1deg) brightness(101%) contrast(102%);"></span>
+    </button>
+
+    <!-- Collapsible Menu (center items, login info stays right) -->
+    <div class="collapse navbar-collapse order-3 w-100" id="navbarMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item" *ngIf="!isLogin">
+          <a class="nav-link text-chick-yellow" routerLink="/home">Home</a>
+        </li>
+
+        <!-- Dynamic Menu -->
+        <ng-container *ngFor="let menu of menus">
+          <ng-container *ngTemplateOutlet="renderMenu; context: { $implicit: menu }"></ng-container>
+        </ng-container>
+      </ul>
+
+      <!-- USER INFO SECTION -->
+      <ul class="navbar-nav ms-auto d-flex align-items-center mt-2 mt-lg-0">
+        <li class="nav-item dropdown" *ngIf="isLogin">
+          <a class="nav-link dropdown-toggle text-chick-yellow" href="#" role="button" data-bs-toggle="dropdown">
+            {{ userInfo.userName }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end cursor-pointer">
+            <li><a class="dropdown-item cursor-pointer" href="#" (click)="Logout()">Logout</a></li>
+          </ul>
+        </li>
+        <li *ngIf="!isLogin">
+          <button class="btn ms-2" [routerLink]="['/login']"
+            style="background-color: #EFA500; color: #330065;">Login</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Menu Rendering Template -->
+
+    <ng-template #renderMenu let-menu>
+      <li class="nav-item dropdown" [ngClass]="{'dropdown-submenu': menu.parentId !== 0}"
+        *ngIf="menu.children && menu.children.length > 0">
+        <a class="nav-link dropdown-toggle text-chick-yellow" href="#" role="button" data-bs-toggle="dropdown">
+          {{ menu.name }}
+        </a>
+        <ul class="dropdown-menu nav-background">
+          <li *ngFor="let child of menu.children">
+            <ng-container *ngTemplateOutlet="renderMenu; context: { $implicit: child }"></ng-container>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item" *ngIf="!menu.children || menu.children.length === 0">
+        <a class="nav-link text-chick-yellow" [routerLink]="menu.route">{{ menu.name }}</a>
+      </li>
+    </ng-template>
+
+
+    <!-- <ng-template #renderMenu let-menu>
+      <li class="nav-item dropdown" *ngIf="menu.children && menu.children.length > 0">
+        <a class="nav-link dropdown-toggle text-chick-yellow" href="#" role="button" data-bs-toggle="dropdown">
+          {{ menu.name }}
+        </a>
+        <ul class="dropdown-menu nav-background">
+          <li *ngFor="let child of menu.children">
+            <ng-container *ngIf="child.children && child.children.length > 0">
+              <ng-container *ngTemplateOutlet="renderMenu; context: { $implicit: child }"></ng-container>
+            </ng-container>
+            <ng-container *ngIf="!child.children || child.children.length === 0">
+              <a class="nav-link text-chick-yellow" [routerLink]="child.route">{{ child.name }}</a>
+            </ng-container>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item" *ngIf="!menu.children || menu.children.length === 0">
+        <a class="nav-link text-chick-yellow" [routerLink]="menu.route">{{ menu.name }}</a>
+      </li>
+    </ng-template> -->
+
+  </div>
+</nav>

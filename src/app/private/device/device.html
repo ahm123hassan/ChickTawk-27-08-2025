@@ -1,0 +1,271 @@
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="mb-0">Controllers</h1>
+        <button routerLink="/manage-controller" class="btn btn-success">Add New Controller
+        </button>
+    </div>
+
+    <div class="d-flex align-items-center mb-2">
+        <label class="me-2 mb-0"><strong>Filter :</strong></label>
+        <div style="width: 250px;">
+            <select class="form-select" [(ngModel)]="paginationFilters.filterId" (change)="OnFilterChange()">
+                <option [value]="0">All Farms</option>
+                <option [value]="item.id" *ngFor="let item of farmDDL">{{ item.title }}</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Farm</th>
+                    <th>House</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Mac Address</th>
+                    <!-- <th>Reporting Interval</th>
+                    <th>Location</th> -->
+                    <th>Timezone</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    *ngFor="let item of devices | paginate: { totalItems: totalRecords, currentPage: pageNumber, itemsPerPage: pageSize }">
+                    <td>{{ item.farmName }}</td>
+                    <td>{{ item.houseName }}</td>
+                    <td>{{ item.brand }}</td>
+                    <td>{{ item.model }}</td>
+                    <td>{{ item.macAddress }}</td>
+                    <!-- <td>{{ item.reportingInterval }} min</td>
+                    <td>Lat: {{ item.latitude }}, Long: {{ item.longitude }}</td> -->
+                    <td>{{ item.timezoneName }}</td>
+                    <td class="text-center">
+                        <span [ngClass]="item.active ? 'badge bg-success' : 'badge bg-danger'">
+                            {{ item.active ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-warning me-1"
+                            [routerLink]="['/manage-controller/', item.identifier]">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-primary me-1" data-bs-toggle="modal"
+                            data-bs-target="#controllerAttributesModal" (click)="OpenDeviceAttributeModal(item.id)">
+                            <i class="bi bi-sliders"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="devices.length == 0">
+                    <td colspan="8" class="text-center">No controller found.</td>
+                </tr>
+            </tbody>
+        </table>
+        <!-- Pagination Controls -->
+        <div class="d-flex justify-content-end mt-3">
+            <pagination-controls [responsive]="true" (pageChange)="OnPageChange($event)">
+            </pagination-controls>
+        </div>
+
+    </div>
+
+    <!-- <div class="row row-cols-1 row-cols-md-3 g-4 mt-4" id="controllersList" infiniteScroll [infiniteScrollDistance]="2"
+        [infiniteScrollThrottle]="300" (scrolled)="OnScroll()">
+        <div class="col-md-4 mb-4 d-flex" *ngFor="let device of devices">
+            <div class="card h-100 flex-fill d-flex flex-column">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title clamp-2-lines" [title]="device.title">{{ device.farmName }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Name: {{ device.houseName }}</h6>
+                    <ul class="list-group list-group-flush mb-3 flex-grow-1">
+                        <li class="list-group-item clamp-2-lines">Brand: {{ device.brand }}</li>
+                        <li class="list-group-item clamp-2-lines">Model: {{ device.model }}</li>
+                        <li class="list-group-item clamp-2-lines">Farm: {{ device.farmName }}</li>
+                        <li class="list-group-item clamp-2-lines">House: {{ device.houseName }}</li>
+                        <li class="list-group-item">Reporting Interval: {{ device.reportingInterval }} minute(s)</li>
+                        <li class="list-group-item">
+                            Status:
+                            <span [ngClass]="device.active ? 'badge bg-success' : 'badge bg-danger'">
+                                {{ device.active ? 'Active' : 'Inactive' }}
+                            </span>
+                        </li>
+                        <li class="list-group-item">Location: {{ device.latitude }}, {{ device.longitude }}</li>
+                        <li class="list-group-item">Timezone: {{ device.timezoneName }}</li>
+                    </ul>
+
+                    data-bs-toggle="modal" data-bs-target="#controllerModal" (click)="OpenModal(true, device)"
+                    <button class="btn btn-warning mt-auto" [routerLink]="['/manage-controller/', device.identifier]">
+                        Edit Controller
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12" *ngIf="devices.length == 0">
+        <div class="alert alert-info">
+            No controllers found. Click "Add New Controller" to add a controller.
+        </div>
+    </div> -->
+</div>
+
+<!-- Controller Modal -->
+<div #controllerModal class="modal fade" id="controllerModal" tabindex="-1" aria-labelledby="controllerModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="controllerModalLabel">Add New Device</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form #deviceForm="ngForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="controllerName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="controllerName" name="name"
+                                [(ngModel)]="manageDeviceDto.name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="controllerTitle" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="controllerTitle" name="title"
+                                [(ngModel)]="manageDeviceDto.title" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceBrand" class="form-label">Brand Name</label>
+                            <input type="text" class="form-control" id="deviceBrand" name="brand"
+                                [(ngModel)]="manageDeviceDto.brand" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceModel" class="form-label">Model Name</label>
+                            <input type="text" class="form-control" id="deviceModel" name="model"
+                                [(ngModel)]="manageDeviceDto.model" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceMacAddress" class="form-label">Mac Address</label>
+                            <input type="text" class="form-control" id="deviceMacAddress" name="macAddress"
+                                [(ngModel)]="manageDeviceDto.macAddress" required>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceTimezone" class="form-label">Timezone</label>
+                            <select class="form-select" id="deviceTimezone" name="timezoneId"
+                                [(ngModel)]="manageDeviceDto.timezoneId" required>
+                                <option [value]="item.id" *ngFor="let item of timezoneDDL">{{ item.title }}</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceFarm" class="form-label">Farm</label>
+                            <select class="form-select" id="deviceFarm" name="farmId"
+                                [(ngModel)]="manageDeviceDto.farmId" required (change)="GetHouseDDL()">
+                                <option [value]="0">Select Farm</option>
+                                <option [value]="item.id" *ngFor="let item of farmDDL">{{ item.title }}</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceHouse" class="form-label">House</label>
+                            <select class="form-select" id="deviceHouse" name="houseId"
+                                [(ngModel)]="manageDeviceDto.houseId" required>
+                                <option [value]="0">Select Farm First</option>
+                                <option [value]="item.id" *ngFor="let item of houseDDL">{{ item.title }}</option>
+                            </select>
+                        </div>
+
+
+                        <!-- <div class="row"> -->
+                        <!-- <div class="col-md-6 mb-3">
+                            <label for="deviceLatitude" class="form-label">Latitude</label>
+                            <input type="number" class="form-control" id="deviceLatitude" name="latitude"
+                                [(ngModel)]="manageDeviceDto.latitude" step="0.000001" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceLongitude" class="form-label">Longitude</label>
+                            <input type="number" class="form-control" id="deviceLongitude" name="longitude"
+                                [(ngModel)]="manageDeviceDto.longitude" step="0.000001" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceInterval" class="form-label">Reporting Interval (minutes)</label>
+                            <input type="number" class="form-control" id="deviceInterval" name="reportingInterval"
+                                [(ngModel)]="manageDeviceDto.reportingInterval" min="1" required>
+                        </div> -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="deviceActive">Active</label><br>
+                            <input type="checkbox" class="form-check-input" id="deviceActive" name="active"
+                                [(ngModel)]="manageDeviceDto.active">
+                        </div>
+                        <!-- <div class="col-md-6 mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="deviceActive" name="active"
+                                [(ngModel)]="manageDeviceDto.active">
+                            <label class="form-check-label" for="deviceActive">Active</label>
+                        </div> -->
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" (click)="ManageDevice()">Save</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div #controllerAttributesModal class="modal fade" id="controllerAttributesModal" tabindex="-1"
+    aria-labelledby="controllerAttributesModalLabel" aria-hidden="true">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="controllerAttributesModalLabel">Attributes</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div *ngIf="deviceAttributes?.length; else noData">
+                    <div *ngFor="let item of deviceAttributes" class="mb-3 p-2 border rounded shadow-sm bg-light">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ item.name }}</strong>
+                            <!-- <span>{{ item.value }}{{ item.unit == '.' ? '' : item.unit }}</span> -->
+                            <div class="d-flex align-items-center">
+                                <span class="me-2">{{ item.value }}{{ item.unit == '.' ? '' : item.unit }}</span>
+
+                                <!-- Show Google Maps icon button only if name is "Location" -->
+                                <button *ngIf="item.name === 'Location'" type="button"
+                                    class="btn btn-outline-primary btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    (click)="OpenLocationInGoogleMaps(item.value)" title="Open in Google Maps"
+                                    style="width: 32px; height: 32px;">
+                                    <img src="https://www.gstatic.com/images/branding/product/1x/maps_48dp.png"
+                                        alt="Google Maps" style="height: 20px; width: 20px;" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ng-template #noData>
+                    <p class="text-muted text-center">No attribute available.</p>
+                </ng-template>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+</div>

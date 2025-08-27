@@ -1,0 +1,20 @@
+export class SensorTypeViewModel {
+    id: number = 0;
+    name: string = '';
+    sensorCategoryId: number = 0;
+    sensorCategoryName: string = '';
+    inputUnitId: number = 0;
+    inputUnitName: string = '';
+    inputUnitCode: string = '';
+    displayUnitId: number = 0;
+    displayUnitName: string = '';
+    displayUnitCode: string = '';
+    supplier: string = '';
+    comments: string = '';
+    sortOrder: number = 0;
+    frontPictureUrl: string = '';
+    backPictureUrl: string = '';
+    apiSymbol: string = '';
+    isActive: boolean = false;
+    isDisplayOnDashboard: boolean = false;
+}

@@ -1,0 +1,6 @@
+.table-no-wrap td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;     /* optional, adjust as needed */
+}

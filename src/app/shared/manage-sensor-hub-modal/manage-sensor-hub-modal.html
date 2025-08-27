@@ -1,0 +1,179 @@
+<div class="modal-dialog modal-xl">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">{{ isEditMode ? 'Edit' : 'Add' }} Template</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <form>
+                <div class="row">
+
+                    <div class="col-md-6 mb-3" *ngIf="!isEditMode">
+                        <label class="form-label">Sensor Hub Template</label>
+                        <select class="form-select" id="sensorHubTemplate" name="sensorHubTemplate"
+                            [(ngModel)]="selectedTemplateId" (change)="MapSensorTemplateData()">
+                            <option [value]="0">Select Sensor Hub Template</option>
+                            <option [value]="template.id" *ngFor="let template of sensorHubTemplates">{{
+                                template.name
+                                }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3" *ngIf="!isEditMode">
+
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Manufacturer</label>
+                        <select class="form-select" [(ngModel)]="manageSensorHubDto.manufacturerId" id="manufacturerId"
+                            name="manufacturerId" disabled>
+                            <option [value]="0">Select Template</option>
+                            <option [value]="item.id" *ngFor="let item of manufacturerDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Model</label>
+                        <select class="form-select" [(ngModel)]="manageSensorHubDto.modelId" id="modelId" name="modelId"
+                            disabled>
+                            <option [value]="0">Select Template</option>
+                            <option [value]="item.id" *ngFor="let item of modelDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Supply Voltage</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.supplyVoltage"
+                            name="supplyVoltage" id="supplyVoltage" disabled />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Supported Protocol</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.supportedProtocol"
+                            name="supportedProtocol" id="supportedProtocol" disabled />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">IP Rating</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.ipRating"
+                            name="ipRating" id="ipRating" disabled />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Operating Temprature</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.operatingTemprature"
+                            name="operatingTemprature" id="operatingTemprature" disabled />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Operating Humidity</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.operatingHumidity"
+                            name="operatingHumidity" id="operatingHumidity" disabled />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Ambient Pressure</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.ambientPressure"
+                            name="ambientPressure" id="ambientPressure" disabled />
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Farm</label>
+                        <select class="form-select" [(ngModel)]="manageSensorHubDto.farmId" id="sensorFarm"
+                            name="sensorFarm" (change)="GetSensorHubHouseDDL()" [disabled]="disableFields">
+                            <option value="0">Select Farm</option>
+                            <option [value]="item.id" *ngFor="let item of sensorHubFarmDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">House</label>
+                        <select class="form-select" [(ngModel)]="manageSensorHubDto.houseId" id="sensorHouse"
+                            name="sensorHouse" (change)="CreateDescription(); GetUnConfiguredChannelDDL()"
+                            [disabled]="disableFields">
+                            <option value="0">Select House</option>
+                            <option [value]="item.id" *ngFor="let item of sensorHubHouseDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Channel</label>
+                        <select class="form-select" [(ngModel)]="manageSensorHubDto.channel" id="channel"
+                            name="channel">
+                            <option [value]="''">Select Channel</option>
+                            <option [value]="item.id" *ngFor="let item of sensorHubChannelDDL">{{ item.title }}</option>
+                        </select>
+                    </div>
+                    <!-- <div class="col-md-6 mb-3">
+                            <label class="form-label">Channel</label>
+                            <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.channel"
+                                name="channel" />
+                        </div> -->
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Zone</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.channelTitle"
+                            name="channelTitle" (change)="CreateDescription()" />
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Description</label>
+                        <input type="text" class="form-control" [(ngModel)]="manageSensorHubDto.description"
+                            id="description" name="description" disabled>
+                    </div>
+
+                    <div class="col-12 text-end mt-3">
+                        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" (click)="ManageSensorHub()">Save</button>
+                    </div>
+
+                    <div class="col-12" *ngIf="isEditMode">
+                        <hr class="my-3" />
+                    </div>
+
+                </div>
+            </form>
+        </div>
+        <!-- <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" (click)="ManageSensorHub()">Save</button>
+        </div> -->
+
+        <!-- Sensors Section -->
+        <div class="px-4 pb-4" *ngIf="isEditMode">
+            <h3 class="fw-bold border-bottom pb-2 mb-3">Sensors</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-sm align-middle table-no-wrap">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sensor Type</th>
+                            <th>Description</th>
+                            <th class="text-center">Min</th>
+                            <th class="text-center">Max</th>
+                            <th class="text-center">Offset</th>
+                            <th>Calculation</th>
+                            <th class="text-center">Tolerance %</th>
+                            <th class="text-center">Alert Duration</th>
+                            <th class="text-center">Alert</th>
+                            <th class="text-center">Band</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of sensors">
+                            <td>{{ item.sensorTypeName }}</td>
+                            <td>{{ item.description }}</td>
+                            <td class="text-center">{{ item.min }}</td>
+                            <td class="text-center">{{ item.max }}</td>
+                            <td class="text-center">{{ item.offsetValue }}</td>
+                            <td>{{ item.calculation || 'N/A' }}</td>
+                            <td class="text-center">{{ item.tolerance }}%</td>
+                            <td class="text-center">{{ item.alertDuration }} min</td>
+                            <td class="text-center">
+                                <span class="badge" [ngClass]="item.alertEnabled ? 'bg-success' : 'bg-secondary'">
+                                    {{ item.alertEnabled ? 'Enabled' : 'Disabled' }}
+                                </span>
+                            </td>
+                            <td class="text-center">{{ item.apiSymbol }}</td>
+                        </tr>
+                        <tr *ngIf="sensors.length === 0">
+                            <td colspan="10" class="text-center text-muted">No sensor mapped to this hub yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

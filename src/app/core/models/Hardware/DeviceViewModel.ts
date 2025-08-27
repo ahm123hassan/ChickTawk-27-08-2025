@@ -1,0 +1,19 @@
+export class DeviceViewModel {
+    id: number = 0;
+    identifier: string = '';
+    name: string = '';
+    title: string = '';
+    brand: string = '';
+    model: string = '';
+    macAddress: string = '';
+    farmId: number = 0;
+    farmName: string = '';
+    houseId: number = 0;
+    houseName: string = '';
+    timezoneId: number = 0;
+    timezoneName: string = '';
+    reportingInterval: number = 0;
+    latitude: number = 0;
+    longitude: number = 0;
+    active: boolean = false;
+}
